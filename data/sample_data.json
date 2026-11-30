@@ -1,0 +1,50 @@
+{
+  "pets": [
+    {
+      "name": "콩이", "species": "dog", "breed": "말티즈", "sex": "M",
+      "birth_date": "2022-03-15", "neutered": true,
+      "weights": [[150, 4.2], [120, 4.3], [90, 4.4], [60, 4.6], [30, 4.8], [3, 4.9]],
+      "vaccinations": [
+        {"vaccine": "종합백신(DHPPL)", "days_ago": 360, "clinic": "해피동물병원", "cost": 35000},
+        {"vaccine": "광견병", "days_ago": 400, "clinic": "해피동물병원", "cost": 15000},
+        {"vaccine": "켄넬코프", "days_ago": 100, "clinic": "해피동물병원", "cost": 20000}
+      ],
+      "visits": [
+        {"days_ago": 75, "clinic": "해피동물병원", "reason": "피부 가려움", "diagnosis": "알레르기성 피부염", "cost": 62000},
+        {"days_ago": 20, "clinic": "해피동물병원", "reason": "정기 검진", "diagnosis": "이상 없음", "cost": 45000}
+      ],
+      "medications": [
+        {"name": "항히스타민제", "visit_index": 0, "start_days_ago": 75, "end_days_ago": 65, "dosage": "1정", "frequency": "하루 1회"},
+        {"name": "관절 영양제", "visit_index": null, "start_days_ago": 30, "end_days_ago": null, "dosage": "1포", "frequency": "하루 1회"}
+      ],
+      "expenses": [
+        {"days_ago": 40, "category": "사료", "amount": 38000, "description": "건식 사료 2kg"},
+        {"days_ago": 12, "category": "용품", "amount": 15000, "description": "하네스"},
+        {"days_ago": 5, "category": "미용", "amount": 40000, "description": "목욕 및 부분 미용"}
+      ]
+    },
+    {
+      "name": "나비", "species": "cat", "breed": "코리안 숏헤어", "sex": "F",
+      "birth_date": "2023-07-01", "neutered": true,
+      "weights": [[140, 4.1], [100, 4.0], [60, 4.0], [20, 3.9]],
+      "vaccinations": [
+        {"vaccine": "종합백신(FVRCP)", "days_ago": 200, "clinic": "야옹동물병원", "cost": 30000},
+        {"vaccine": "광견병", "days_ago": 355, "clinic": "야옹동물병원", "cost": 15000}
+      ],
+      "visits": [
+        {"days_ago": 50, "clinic": "야옹동물병원", "reason": "구토", "diagnosis": "헤어볼", "cost": 55000}
+      ],
+      "medications": [
+        {"name": "헤어볼 젤", "visit_index": 0, "start_days_ago": 50, "end_days_ago": 36, "dosage": "2cm", "frequency": "하루 1회"}
+      ],
+      "expenses": [
+        {"days_ago": 35, "category": "사료", "amount": 42000, "description": "고양이 사료 1.5kg"},
+        {"days_ago": 8, "category": "용품", "amount": 22000, "description": "모래 및 화장실 용품"}
+      ]
+    }
+  ],
+  "foods": [
+    {"name": "로얄캐닌 미니 어덜트", "species": "dog", "kcal_per_100g": 390, "note": "소형견 성견용"},
+    {"name": "힐스 어덜트 캣", "species": "cat", "kcal_per_100g": 400, "note": "성묘용"}
+  ]
+}
