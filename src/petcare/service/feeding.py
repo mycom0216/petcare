@@ -41,6 +41,7 @@ def rer(weight_kg: float) -> float:
     return 70 * weight_kg ** 0.75
 
 
+# 급여량 추정에 필요한 배율 선택과 사료별 무게 변환을 분리한다. 이 결과는 기록용 추정치이며 수의사의 개별 처방을 대신하지 않는다.
 def choose_factor(pet: Pet, goal: str = "maintain", today: Optional[date] = None) -> Tuple[str, float]:
     """생애단계/중성화/목표에 맞는 MER 계수를 고른다.
 

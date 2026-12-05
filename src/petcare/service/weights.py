@@ -116,6 +116,7 @@ def weekly_slope(points: List[tuple]) -> float:
     n = len(points)
     mean_x = sum(xs) / n
     mean_y = sum(ys) / n
+    # 측정 간격이 일정하다고 가정하지 않고 실제 경과 일수를 쓴다. 날짜가 모두 같아 분산이 0이면 기울기를 나눌 수 없으므로 0으로 처리한다.
     denom = sum((x - mean_x) ** 2 for x in xs)
     if denom == 0:
         return 0.0
@@ -144,6 +145,7 @@ def analyze_trend(conn: sqlite3.Connection, pet_id: int) -> WeightTrend:
             trend.first_weight = trend.latest_weight = logs[0].weight_kg
         return trend
 
+    # 처음과 마지막의 변화량, 모든 점의 주간 추세, 마지막 두 점의 급변 여부는 서로 다른 지표다. 최근 한 번 튄 값과 장기 변화를 따로 볼 수 있다.
     first, last, prev = logs[0], logs[-1], logs[-2]
     change = last.weight_kg - first.weight_kg
     slope = weekly_slope([(parse_date(l.measured_date), l.weight_kg) for l in logs])

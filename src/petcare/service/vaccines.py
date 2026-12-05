@@ -147,6 +147,7 @@ def record_vaccination(
         " VALUES (?, ?, ?, ?, ?, ?)",
         (pet_id, vaccine_type_id, given_date, next_due, clinic, note),
     )
+    # 접종을 먼저 등록해 발급받은 행 ID를 비용 기록에 연결한다. 날짜와 이름만 비교하지 않아도 이 비용이 어느 접종에서 나온 것인지 조회할 수 있다.
     vacc_id = cur.lastrowid
     if cost > 0:
         # 접종 기록과 비용 기록은 한 트랜잭션: 둘 다 저장되거나 둘 다 취소되어야 통계가 어긋나지 않는다.
@@ -209,6 +210,7 @@ def get_schedule(
         if row is None:
             result.append(VaccineStatus(pet.id, pet.name, vt.name, None, None, None, "never"))
             continue
+        # 저장해 둔 다음 접종일에서 조회 기준일을 뺀다. 기준일을 인자로 받으므로 오늘 마감인 경우(0일)와 기한을 넘긴 경우(음수)를 테스트할 수 있다.
         days_left = (parse_date(row["next_due_date"]) - today).days
         result.append(
             VaccineStatus(

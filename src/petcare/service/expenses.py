@@ -93,6 +93,7 @@ def list_expenses(
     return [to_model(Expense, r) for r in conn.execute(sql, params).fetchall()]
 
 
+# 개별 비용 행을 나열하는 기능과 월간 집계를 분리한다. 집계용 기준 월을 넘기므로 저장된 원본 날짜를 바꾸지 않고 이전 달도 비교할 수 있다.
 def monthly_stats(
     conn: sqlite3.Connection, pet_id: Optional[int] = None, year: Optional[int] = None
 ) -> List[MonthlyStat]:

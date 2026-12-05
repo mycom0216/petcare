@@ -18,6 +18,7 @@ SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 DEFAULT_DB_PATH = os.environ.get("PETCARE_DB", os.path.join("data", "petcare.db"))
 
 
+# SQLite 연결 구성의 진입점이다. 서비스가 객체를 조립할 때 열 이름을 사용할 수 있도록 행 형식을 여기서 통일한다.
 def connect(db_path: str = DEFAULT_DB_PATH) -> sqlite3.Connection:
     """DB에 연결하고 스키마를 보장한다.
 

@@ -145,6 +145,7 @@ def _won(n: int) -> str:
     return f"{n:,}원"
 
 
+# 날짜를 입력하지 않은 CLI 동작은 전달받은 기준일로 보완한다. 핵심 서비스와 화면이 다른 시각에 날짜를 독립적으로 계산하지 않게 한다.
 def _day(args: argparse.Namespace, attr: str, today: date) -> str:
     """명령 옵션의 날짜 값을 가져오고 없으면 기준일을 쓴다.
 
