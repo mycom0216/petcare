@@ -124,6 +124,8 @@ def weekly_slope(points: List[tuple]) -> float:
     return slope_per_day * 7  # 일 단위 기울기를 주 단위로 환산
 
 
+# 체중의 최근 측정값과 여러 날짜를 바탕으로 한 변화 추세는 서로 다른 정보입니다.
+# 이에 따라 측정점이 적거나 간격이 불규칙한 경우도 포함해 결과를 읽고, 추세만으로 건강 상태를 단정하지 않습니다.
 def analyze_trend(conn: sqlite3.Connection, pet_id: int) -> WeightTrend:
     """체중 추세(증가/감소/유지)와 급변 여부를 분석한다.
 
